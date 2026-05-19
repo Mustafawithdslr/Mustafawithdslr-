@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Mustafawithdslr</title>
+<meta name="theme-color" content="#e8b84b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mustafawithdslr">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Outfit:wght@300;400;500;600&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #080a0f;
+  --surface: #0f1218;
+  --card: #141820;
+  --border: #1e2430;
+  --border2: #252d3a;
+  --accent: #e8b84b;
+  --accent2: #f0d080;
+  --green: #4ade80;
+  --red: #ff5a5a;
+  --text: #dde4f0;
+  --muted: #5a6478;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* HEADER */
+.header {
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(20px);
+  background: rgba(8,10,15,0.95);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.logo-icon {
+  width: 42px; height: 42px;
+  background: linear-gradient(135deg, #e8b84b, #c9922a);
+  border-radius: 11px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(232,184,75,0.35);
+  position: relative;
+  overflow: hidden;
+}
+
+.logo-icon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 60%);
+}
+
+.logo-icon svg {
+  width: 22px; height: 22px;
+  color: #000;
+  position: relative;
+  z-index: 1;
+}
+
+.logo-text { display: flex; flex-direction: column; line-height: 1; }
+
+.logo-main {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 900;
+  background: linear-gradient(90deg, #e8b84b, #f5d27a, #e8b84b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.logo-main em {
+  font-style: italic;
+  -webkit-text-fill-color: transparent;
+}
+
+.logo-sub {
+  font-size: 0.55rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  margin-top: 3px;
+  text-transform: uppercase;
+}
+
+.header-right { display: flex; align-items: center; gap: 8px; }
+
+.badge {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+/* TABS */
+.tab-bar {
+  display: flex;
+  gap: 4px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  overflow-x: auto;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid transparent;
+  color: var(--muted);
+  background: transparent;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tab:hover { color: var(--text); background: var(--card); }
+.tab.active { background: var(--card); border-color: var(--border2); color: var(--accent); }
+.tab-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+/* LAYOUT */
+.app-body {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  min-height: calc(100vh - 115px);
+}
+
+@media (max-width: 700px) {
+  .app-body { grid-template-columns: 1fr; }
+  .sidebar { border-left: none; border-top: 1px solid var(--border); }
+}
+
+/* STAGE */
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px;
+  background: var(--bg);
+  position: relative;
+}
+
+.stage-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 80%, rgba(74,158,255,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 80% 20%, rgba(232,184,75,0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* DROP ZONE */
+.drop-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 500px;
+  min-height: 300px;
+  border: 1.5px dashed var(--border2);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.25s;
+  background: var(--surface);
+  padding: 30px;
+  text-align: center;
+}
+
+.drop-zone:hover, .drop-zone.drag-over {
+  border-color: var(--accent);
+  background: rgba(232,184,75,0.03);
+}
+
+.dz-icon { font-size: 2.8rem; }
+.dz-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--text); }
+.dz-sub { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.03em; }
+.dz-btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 4px; }
+
+/* BUTTONS */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.btn-primary { background: var(--accent); color: #000; }
+.btn-primary:hover { background: var(--accent2); }
+.btn-outline { background: transparent; border: 1px solid var(--border2); color: var(--text); }
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+.btn-ghost { background: var(--card); border: 1px solid var(--border); color: var(--muted); }
+.btn-ghost:hover { color: var(--text); }
+.btn-danger { background: var(--red); color: #fff; }
+.btn-sm { padding: 7px 13px; font-size: 0.76rem; }
+
+input[type="file"] { display: none; }
+
+/* MEDIA CONTAINER */
+.media-container { display: none; flex-direction: column; align-items: center; gap: 12px; width: 100%; max-width: 600px; }
+.media-container.active { display: flex; }
+
+canvas { max-width: 100%; max-height: 440px; border-radius: 10px; display: block; box-shadow: 0 16px 50px rgba(0,0,0,0.6); }
+
+.media-toolbar { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+
+/* VIDEO CONTROLS */
+.video-overlay { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+
+#videoCanvas { display: block; max-height: 400px; border-radius: 10px; max-width: 100%; }
+
+.video-controls {
+  display: flex; align-items: center; gap: 10px;
+  width: 100%; max-width: 500px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+.vc-btn { background: none; border: none; cursor: pointer; color: var(--accent); font-size: 1.1rem; display: flex; align-items: center; transition: opacity 0.2s; }
+.vc-btn:hover { opacity: 0.7; }
+
+.vc-progress { flex: 1; height: 3px; background: var(--border2); border-radius: 2px; cursor: pointer; }
+.vc-fill { height: 100%; background: var(--accent); border-radius: 2px; width: 0%; pointer-events: none; }
+.vc-time { font-size: 0.7rem; color: var(--muted); white-space: nowrap; }
+
+/* REC BADGE */
+.rec-badge {
+  display: none; align-items: center; gap: 6px;
+  background: rgba(255,90,90,0.15);
+  border: 1px solid rgba(255,90,90,0.3);
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 0.7rem; color: var(--red);
+}
+.rec-dot { width: 7px; height: 7px; background: var(--red); border-radius: 50%; animation: pulse 1s infinite; }
+
+/* LIVE BADGE */
+.live-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: rgba(74,222,128,0.12);
+  border: 1px solid rgba(74,222,128,0.25);
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: 0.68rem; color: var(--green);
+}
+.live-dot { width: 5px; height: 5px; background: var(--green); border-radius: 50%; animation: pulse 1.2s infinite; }
+
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+/* SIDEBAR */
+.sidebar {
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  max-height: calc(100vh - 115px);
+}
+
+.sidebar-section { padding: 16px 18px; border-bottom: 1px solid var(--border); }
+
+.section-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+/* PRESETS */
+.preset-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+
+.preset-card {
+  padding: 9px 6px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.18s;
+  background: var(--card);
+  text-align: center;
+}
+
+.preset-card:hover { border-color: var(--border2); transform: translateY(-1px); }
+.preset-card.active { border-color: var(--accent); background: rgba(232,184,75,0.08); }
+.preset-emoji { font-size: 1rem; display: block; margin-bottom: 2px; }
+.preset-name { font-size: 0.68rem; font-weight: 500; color: var(--text); }
+
+/* SLIDERS */
+.slider-group { margin-bottom: 12px; }
+.slider-group:last-child { margin-bottom: 0; }
+
+.slider-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+.slider-name { font-size: 0.76rem; color: var(--text); }
+.slider-val { font-size: 0.74rem; color: var(--accent); font-weight: 600; min-width: 26px; text-align: right; }
+
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%; height: 3px;
+  background: var(--border2);
+  border-radius: 2px; outline: none; cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px; height: 14px;
+  background: var(--accent);
+  border-radius: 50%; cursor: pointer;
+  box-shadow: 0 0 0 3px rgba(232,184,75,0.15);
+}
+
+/* STATUS */
+.status-area { padding: 14px 18px; border-top: 1px solid var(--border); margin-top: auto; }
+.progress-bar { width: 100%; height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; margin-bottom: 8px; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); width: 0%; transition: width 0.4s ease; }
+.status-text { font-size: 0.74rem; color: var(--muted); text-align: center; letter-spacing: 0.03em; }
+.status-text.active { color: var(--accent); }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+/* TOAST */
+.toast {
+  position: fixed; bottom: 24px; left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--card); border: 1px solid var(--border2);
+  border-radius: 10px; padding: 11px 20px;
+  font-size: 0.82rem; color: var(--text);
+  z-index: 999; transition: transform 0.3s ease;
+  white-space: nowrap; box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+#webcamCanvas { max-width: 100%; max-height: 400px; border-radius: 10px; display: block; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+        <circle cx="12" cy="13" r="4"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <div class="logo-main">Mustafa<em>with</em>dslr</div>
+      <span class="logo-sub">Photo &amp; Video Studio</span>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="badge">📷 Pro</div>
+  </div>
+</header>
+
+<!-- TABS -->
+<div class="tab-bar">
+  <div class="tab active" onclick="switchTab('photo')" id="tab-photo">
+    <span class="tab-dot"></span> Photo Editor
+  </div>
+  <div class="tab" onclick="switchTab('video')" id="tab-video">
+    <span class="tab-dot"></span> Video Effect
+  </div>
+  <div class="tab" onclick="switchTab('webcam')" id="tab-webcam">
+    <span class="tab-dot"></span> Live Camera
+  </div>
+</div>
+
+<!-- APP BODY -->
+<div class="app-body">
+
+  <!-- STAGE -->
+  <div class="stage">
+    <div class="stage-bg"></div>
+
+    <!-- PHOTO TAB -->
+    <div id="photoTab" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:14px">
+      <div class="drop-zone" id="photoDZ"
+           onclick="document.getElementById('photoInput').click()"
+           ondragover="dzDrag(event,true)" ondragleave="dzDrag(event,false)" ondrop="dzDrop(event,'photo')">
+        <div class="dz-icon">🖼️</div>
+        <div class="dz-title">Upload Your Photo</div>
+        <div class="dz-sub">JPG · PNG · WEBP — or drag &amp; drop here</div>
+        <div class="dz-btns">
+          <button class="btn btn-primary" onclick="event.stopPropagation();document.getElementById('photoInput').click()">
+            📷 Choose Photo
+          </button>
+        </div>
+      </div>
+      <div class="media-container" id="photoContainer">
+        <canvas id="photoCanvas"></canvas>
+        <div class="media-toolbar">
+          <button class="btn btn-ghost btn-sm" onclick="resetPhoto()">↺ Reset</button>
+          <button class="btn btn-outline btn-sm" onclick="document.getElementById('photoInput').click()">📂 New Photo</button>
+          <button class="btn btn-primary btn-sm" onclick="downloadPhoto()">⬇ Download</button>
+        </div>
+      </div>
+      <input type="file" id="photoInput" accept="image/*" onchange="loadPhoto(this.files[0])">
+    </div>
+
+    <!-- VIDEO TAB -->
+    <div id="videoTab" style="width:100%;display:none;flex-direction:column;align-items:center;gap:14px">
+      <div class="drop-zone" id="videoDZ"
+           onclick="document.getElementById('videoInput').click()"
+           ondragover="dzDrag(event,true)" ondragleave="dzDrag(event,false)" ondrop="dzDrop(event,'video')">
+        <div class="dz-icon">🎬</div>
+        <div class="dz-title">Upload Your Video</div>
+        <div class="dz-sub">MP4 · WEBM · MOV — Real-time DSLR preview</div>
+        <div class="dz-btns">
+          <button class="btn btn-primary" onclick="event.stopPropagation();document.getElementById('videoInput').click()">
+            🎬 Choose Video
+          </button>
+        </div>
+      </div>
+      <div class="media-container" id="videoContainer">
+        <video id="srcVideo" style="display:none" playsinline></video>
+        <div class="video-overlay">
+          <canvas id="videoCanvas"></canvas>
+          <div class="video-controls">
+            <button class="vc-btn" id="playBtn" onclick="togglePlay()">▶</button>
+            <div class="vc-progress" id="vcProgress" onclick="seekVideo(event)">
+              <div class="vc-fill" id="vcFill"></div>
+            </div>
+            <span class="vc-time" id="vcTime">0:00 / 0:00</span>
+          </div>
+        </div>
+        <div class="media-toolbar">
+          <button class="btn btn-ghost btn-sm" onclick="document.getElementById('videoInput').click()">📂 New Video</button>
+          <div class="rec-badge" id="recBadge"><div class="rec-dot"></div> REC</div>
+          <button class="btn btn-primary btn-sm" onclick="startRecording()" id="recordBtn">⏺ Export Video</button>
+        </div>
+      </div>
+      <input type="file" id="videoInput" accept="video/*" onchange="loadVideo(this.files[0])">
+    </div>
+
+    <!-- WEBCAM TAB -->
+    <div id="webcamTab" style="width:100%;display:none;flex-direction:column;align-items:center;gap:14px">
+      <div class="drop-zone" id="webcamDZ" onclick="startWebcam()">
+        <div class="dz-icon">📹</div>
+        <div class="dz-title">Live DSLR Camera</div>
+        <div class="dz-sub">Turn on camera — see real-time bokeh effect</div>
+        <div class="dz-btns">
+          <button class="btn btn-primary">📹 Start Camera</button>
+        </div>
+      </div>
+      <div class="media-container" id="webcamContainer">
+        <video id="webcamVideo" autoplay playsinline muted style="display:none"></video>
+        <div class="video-overlay">
+          <canvas id="webcamCanvas"></canvas>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="live-badge"><span class="live-dot"></span> LIVE</span>
+            <span style="font-size:0.7rem;color:var(--muted)">Real-time DSLR Effect Active</span>
+          </div>
+        </div>
+        <div class="media-toolbar">
+          <button class="btn btn-ghost btn-sm" onclick="captureWebcam()">📸 Capture Photo</button>
+          <button class="btn btn-danger btn-sm" onclick="stopWebcam()">⏹ Stop</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <!-- Presets -->
+    <div class="sidebar-section">
+      <div class="section-label">Lens Presets</div>
+      <div class="preset-grid">
+        <div class="preset-card active" onclick="applyPreset('portrait')" id="pr-portrait">
+          <span class="preset-emoji">🎭</span>
+          <div class="preset-name">Portrait</div>
+        </div>
+        <div class="preset-card" onclick="applyPreset('macro')" id="pr-macro">
+          <span class="preset-emoji">🔬</span>
+          <div class="preset-name">Macro</div>
+        </div>
+        <div class="preset-card" onclick="applyPreset('cinematic')" id="pr-cinematic">
+          <span class="preset-emoji">🎞️</span>
+          <div class="preset-name">Cinematic</div>
+        </div>
+        <div class="preset-card" onclick="applyPreset('street')" id="pr-street">
+          <span class="preset-emoji">🏙️</span>
+          <div class="preset-name">Street</div>
+        </div>
+        <div class="preset-card" onclick="applyPreset('golden')" id="pr-golden">
+          <span class="preset-emoji">🌅</span>
+          <div class="preset-name">Golden Hr</div>
+        </div>
+        <div class="preset-card" onclick="applyPreset('moody')" id="pr-moody">
+          <span class="preset-emoji">🌑</span>
+          <div class="preset-name">Moody</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bokeh -->
+    <div class="sidebar-section">
+      <div class="section-label">Bokeh &amp; Focus</div>
+      <div class="slider-group">
+        <div class="slider-header"><span class="slider-name">Background Blur</span><span class="slider-val" id="v-blur">18</span></div>
+        <input type="range" id="s-blur" min="0" max="45" value="18" oninput="sl('blur',this.value)">
+      </div>
+      <div class="slider-group">
+        <div class="slider-header"><span class="slider-name">Focus Point</span><span class="slider-val" id="v-focus">55</span></div>
+        <input type="range" id="s-focus" min="15" max="90" value="55" oninput="sl('focus',this.value)">
+      </div>
+      <div class="slider-group">
+        <div class="slider-header"><span class="slider-name">Blur Transition</span><span class="slider-val" id="v-trans">35</span></div>
+        <input type="range" id="s-trans" min="10" max="70" value="35" oninput="sl('trans',this.value)">
+      </div>
+    </div>
+
+    <!-- Color -->
+    <div class="sidebar-section">
+      <div class="section-label">Color Grading</div>
+      <div class="slider-group">
+        <div class="slider-header"><span class="slider-name">Warmth</span><span class="slider-val" id="v-warm">10</span></div>
+        <input type="range" id="s-warm" min="-40" max="50" value="10" oninput="sl('warm',this.value)">
+      </div>
+      <div class="slider-group">
+        <div class="slider-header"><span class="slider-name">Contrast</span><span class="slider-val" id="v-contrast">10</span></div>
+        <input type="range" id="s-contrast" min="-30" max="60" value="10" oninput="sl('contrast',this.value)">
+      </div>
+      <div class="slider-group">
+        <div class="slider-header"><span class="slider-name">Saturation</span><span class="slider-val" id="v-sat">5</span></div>
+        <input type="range" id="s-sat" min="-50" max="50" value="5" oninput="sl('sat',this.value)">
+      </div>
+      <div class="slider-group">
+        <div class="slider-header"><span class="slider-name">Highlights</span><span class="slider-val" id="v-hl">-8</span></div>
+        <input type="range" id="s-hl" min="-60" max="40" value="-8" oninput="sl('hl',this.value)">
+      </div>
+      <div class="slider-group">
+        <div class="slider-header"><span class="slider-name">Shadows</span><span class="slider-val" id="v-sh">5</span></div>
+        <input type="range" id="s-sh" min="-40" max="40" value="5" oninput="sl('sh',this.value)">
+      </div>
+    </div>
+
+    <!-- Lens FX -->
+    <div class="sidebar-section">
+      <div class="section-label">Lens FX</div>
+      <div class="slider-group">
+        <div class="slider-header"><span class="slider-name">Vignette</span><span class="slider-val" id="v-vig">40</span></div>
+        <input type="range" id="s-vig" min="0" max="100" value="40" oninput="sl('vig',this.value)">
+      </div>
+      <div class="slider-group">
+        <div class="slider-header"><span class="slider-name">Film Grain</span><span class="slider-val" id="v-grain">8</span></div>
+        <input type="range" id="s-grain" min="0" max="40" value="8" oninput="sl('grain',this.value)">
+      </div>
+      <div class="slider-group">
+        <div class="slider-header"><span class="slider-name">Sharpness</span><span class="slider-val" id="v-sharp">15</span></div>
+        <input type="range" id="s-sharp" min="0" max="50" value="15" oninput="sl('sharp',this.value)">
+      </div>
+    </div>
+
+    <!-- Status -->
+    <div class="status-area">
+      <div class="progress-bar"><div class="progress-fill" id="pFill"></div></div>
+      <div class="status-text" id="statusTxt">Upload a photo or video to begin</div>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const settings = {
+  blur:18, focus:55, trans:35,
+  warm:10, contrast:10, sat:5, hl:-8, sh:5,
+  vig:40, grain:8, sharp:15
+};
+
+const presets = {
+  portrait:  {blur:18,focus:55,trans:35,warm:10,contrast:10,sat:5,hl:-8,sh:5,vig:40,grain:8,sharp:15},
+  macro:     {blur:32,focus:40,trans:25,warm:5,contrast:14,sat:8,hl:-15,sh:3,vig:55,grain:5,sharp:20},
+  cinematic: {blur:22,focus:50,trans:40,warm:22,contrast:28,sat:-10,hl:-22,sh:8,vig:72,grain:18,sharp:8},
+  street:    {blur:10,focus:65,trans:30,warm:-8,contrast:25,sat:12,hl:5,sh:-5,vig:55,grain:12,sharp:25},
+  golden:    {blur:20,focus:58,trans:45,warm:45,contrast:12,sat:20,hl:-10,sh:12,vig:35,grain:6,sharp:12},
+  moody:     {blur:26,focus:48,trans:30,warm:-15,contrast:35,sat:-25,hl:-30,sh:-10,vig:85,grain:22,sharp:10},
+};
+
+let currentTab = 'photo';
+let photoOriginal = null;
+let mediaRecorder = null;
+let recordedChunks = [];
+let videoAnimFrame = null;
+let webcamAnimFrame = null;
+let webcamStream = null;
+let srcVid = null;
+
+function switchTab(tab) {
+  currentTab = tab;
+  ['photo','video','webcam'].forEach(t => {
+    document.getElementById(t+'Tab').style.display = t===tab ? 'flex' : 'none';
+    document.getElementById('tab-'+t).classList.toggle('active', t===tab);
+  });
+  if (tab !== 'webcam') stopWebcam();
+}
+
+function sl(key, val) {
+  settings[key] = parseFloat(val);
+  document.getElementById('v-'+key).textContent = val;
+  if (currentTab === 'photo' && photoOriginal) applyPhotoEffect();
+}
+
+function updateSliders() {
+  Object.keys(settings).forEach(k => {
+    const el = document.getElementById('s-'+k);
+    const vl = document.getElementById('v-'+k);
+    if (el) { el.value = settings[k]; vl.textContent = settings[k]; }
+  });
+}
+
+function applyPreset(name) {
+  Object.assign(settings, presets[name]);
+  updateSliders();
+  document.querySelectorAll('.preset-card').forEach(c => c.classList.remove('active'));
+  document.getElementById('pr-'+name).classList.add('active');
+  if (currentTab === 'photo' && photoOriginal) applyPhotoEffect();
+}
+
+function dzDrag(e, on) {
+  e.preventDefault();
+  e.currentTarget.classList.toggle('drag-over', on);
+}
+
+function dzDrop(e, type) {
+  e.preventDefault();
+  e.currentTarget.classList.remove('drag-over');
+  const file = e.dataTransfer.files[0];
+  if (!file) return;
+  type === 'photo' ? loadPhoto(file) : loadVideo(file);
+}
+
+// PHOTO
+function loadPhoto(file) {
+  if (!file || !file.type.startsWith('image/')) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = new Image();
+    img.onload = () => {
+      const MAX = 960;
+      let w = img.width, h = img.height;
+      if (w > MAX || h > MAX) {
+        if (w > h) { h = Math.round(h*MAX/w); w = MAX; }
+        else { w = Math.round(w*MAX/h); h = MAX; }
+      }
+      const canvas = document.getElementById('photoCanvas');
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      photoOriginal = ctx.getImageData(0, 0, w, h);
+      document.getElementById('photoDZ').style.display = 'none';
+      document.getElementById('photoContainer').classList.add('active');
+      setStatus('Applying DSLR effect...', true);
+      setTimeout(applyPhotoEffect, 30);
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function applyPhotoEffect() {
+  if (!photoOriginal) return;
+  const canvas = document.getElementById('photoCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  showProgress(10);
+  const base = new ImageData(new Uint8ClampedArray(photoOriginal.data), W, H);
+  adjustColors(base.data);
+  showProgress(35);
+  const blurred = new ImageData(new Uint8ClampedArray(base.data), W, H);
+  if (settings.blur > 0) multiBoxBlur(blurred.data, W, H, Math.round(settings.blur));
+  showProgress(65);
+  const result = new Uint8ClampedArray(base.data);
+  const startY = H * settings.focus / 100;
+  const transH = H * settings.trans / 100;
+  for (let y = 0; y < H; y++) {
+    let a = 0;
+    if (y > startY) { a = Math.min(1,(y-startY)/transH); a = a*a*(3-2*a); }
+    if (a <= 0) continue;
+    for (let x = 0; x < W; x++) {
+      const i = (y*W+x)*4;
+      result[i]  = lerp(base.data[i],  blurred.data[i],  a);
+      result[i+1]= lerp(base.data[i+1],blurred.data[i+1],a);
+      result[i+2]= lerp(base.data[i+2],blurred.data[i+2],a);
+    }
+  }
+  showProgress(82);
+  if (settings.grain > 0) addGrain(result, settings.grain);
+  ctx.putImageData(new ImageData(result, W, H), 0, 0);
+  if (settings.vig > 0) applyVignette(ctx, W, H, settings.vig);
+  showProgress(100);
+  setTimeout(() => { hideProgress(); setStatus('✓ DSLR effect applied — ready to download!'); }, 400);
+}
+
+function resetPhoto() {
+  if (!photoOriginal) return;
+  document.getElementById('photoCanvas').getContext('2d').putImageData(photoOriginal, 0, 0);
+  setStatus('Reset — adjust sliders to apply effect');
+}
+
+function downloadPhoto() {
+  const link = document.createElement('a');
+  link.download = 'mustafawithdslr-photo.jpg';
+  link.href = document.getElementById('photoCanvas').toDataURL('image/jpeg', 0.95);
+  link.click();
+  showToast('📥 Photo saved!');
+}
+
+// VIDEO
+function loadVideo(file) {
+  if (!file || !file.type.startsWith('video/')) return;
+  srcVid = document.getElementById('srcVideo');
+  srcVid.src = URL.createObjectURL(file);
+  srcVid.load();
+  srcVid.onloadedmetadata = () => {
+    const MAX = 640;
+    let w = srcVid.videoWidth, h = srcVid.videoHeight;
+    if (w > MAX) { h = Math.round(h*MAX/w); w = MAX; }
+    const vc = document.getElementById('videoCanvas');
+    vc.width = w; vc.height = h;
+    document.getElementById('videoDZ').style.display = 'none';
+    document.getElementById('videoContainer').classList.add('active');
+    setStatus('Video loaded — press Play');
+    updateVcTime();
+    startVideoLoop();
+  };
+}
+
+function startVideoLoop() {
+  if (videoAnimFrame) cancelAnimationFrame(videoAnimFrame);
+  const vc = document.getElementById('videoCanvas');
+  const vctx = vc.getContext('2d');
+  const tmp = document.createElement('canvas');
+  tmp.width = vc.width; tmp.height = vc.height;
+  const tctx = tmp.getContext('2d');
+  function loop() {
+    if (srcVid && !srcVid.paused && !srcVid.ended) {
+      tctx.drawImage(srcVid, 0, 0, vc.width, vc.height);
+      applyFrameEffect(tctx.getImageData(0,0,vc.width,vc.height), vc.width, vc.height, vctx);
+      updateVcTime();
+      document.getElementById('vcFill').style.width = (srcVid.currentTime/srcVid.duration*100)+'%';
+    }
+    videoAnimFrame = requestAnimationFrame(loop);
+  }
+  loop();
+}
+
+function togglePlay() {
+  if (!srcVid) return;
+  if (srcVid.paused) {
+    srcVid.play();
+    document.getElementById('playBtn').textContent = '⏸';
+    setStatus('▶ Playing with DSLR effect...');
+  } else {
+    srcVid.pause();
+    document.getElementById('playBtn').textContent = '▶';
+    setStatus('⏸ Paused');
+  }
+}
+
+function seekVideo(e) {
+  if (!srcVid) return;
+  const rect = document.getElementById('vcProgress').getBoundingClientRect();
+  srcVid.currentTime = ((e.clientX - rect.left) / rect.width) * srcVid.duration;
+}
+
+function updateVcTime() {
+  if (!srcVid) return;
+  const fmt = t => { const m=Math.floor(t/60),s=Math.floor(t%60); return m+':'+(s<10?'0':'')+s; };
+  document.getElementById('vcTime').textContent = fmt(srcVid.currentTime)+' / '+fmt(srcVid.duration||0);
+}
+
+function startRecording() {
+  if (!srcVid) return;
+  const vc = document.getElementById('videoCanvas');
+  recordedChunks = [];
+  mediaRecorder = new MediaRecorder(vc.captureStream(30), {mimeType:'video/webm;codecs=vp9'});
+  mediaRecorder.ondataavailable = e => { if(e.data.size>0) recordedChunks.push(e.data); };
+  mediaRecorder.onstop = exportVideo;
+  mediaRecorder.start(100);
+  srcVid.currentTime = 0; srcVid.play();
+  document.getElementById('playBtn').textContent = '⏸';
+  document.getElementById('recBadge').style.display = 'flex';
+  document.getElementById('recordBtn').textContent = '⏹ Stop & Save';
+  document.getElementById('recordBtn').onclick = stopRecording;
+  setStatus('⏺ Recording with DSLR effect...', true);
+  srcVid.onended = stopRecording;
+}
+
+function stopRecording() {
+  if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+  srcVid.pause();
+  document.getElementById('recBadge').style.display = 'none';
+  document.getElementById('recordBtn').textContent = '⏺ Export Video';
+  document.getElementById('recordBtn').onclick = startRecording;
+  setStatus('Processing video...');
+}
+
+function exportVideo() {
+  const url = URL.createObjectURL(new Blob(recordedChunks, {type:'video/webm'}));
+  const a = document.createElement('a');
+  a.href = url; a.download = 'mustafawithdslr-video.webm'; a.click();
+  setStatus('✓ Video exported successfully!');
+  showToast('🎬 Video saved!');
+}
+
+// WEBCAM
+async function startWebcam() {
+  try {
+    webcamStream = await navigator.mediaDevices.getUserMedia({video:{width:640,height:480},audio:false});
+    const wv = document.getElementById('webcamVideo');
+    wv.srcObject = webcamStream;
+    wv.onloadedmetadata = () => {
+      const wc = document.getElementById('webcamCanvas');
+      wc.width = wv.videoWidth; wc.height = wv.videoHeight;
+      document.getElementById('webcamDZ').style.display = 'none';
+      document.getElementById('webcamContainer').classList.add('active');
+      setStatus('📹 Live DSLR preview active');
+      startWebcamLoop();
+    };
+    wv.play();
+  } catch(e) {
+    showToast('❌ Camera access denied');
+    setStatus('Could not access camera');
+  }
+}
+
+function startWebcamLoop() {
+  if (webcamAnimFrame) cancelAnimationFrame(webcamAnimFrame);
+  const wv = document.getElementById('webcamVideo');
+  const wc = document.getElementById('webcamCanvas');
+  const ctx = wc.getContext('2d');
+  const tmp = document.createElement('canvas');
+  tmp.width = wc.width; tmp.height = wc.height;
+  const tctx = tmp.getContext('2d');
+  function loop() {
+    tctx.drawImage(wv, 0, 0, wc.width, wc.height);
+    applyFrameEffect(tctx.getImageData(0,0,wc.width,wc.height), wc.width, wc.height, ctx);
+    webcamAnimFrame = requestAnimationFrame(loop);
+  }
+  loop();
+}
+
+function captureWebcam() {
+  const link = document.createElement('a');
+  link.download = 'mustafawithdslr-capture.jpg';
+  link.href = document.getElementById('webcamCanvas').toDataURL('image/jpeg', 0.95);
+  link.click();
+  showToast('📸 Photo captured!');
+}
+
+function stopWebcam() {
+  if (webcamStream) { webcamStream.getTracks().forEach(t => t.stop()); webcamStream = null; }
+  if (webcamAnimFrame) { cancelAnimationFrame(webcamAnimFrame); webcamAnimFrame = null; }
+  document.getElementById('webcamDZ').style.display = '';
+  document.getElementById('webcamContainer').classList.remove('active');
+}
+
+// FRAME EFFECT (for video/webcam)
+function applyFrameEffect(srcData, W, H, outCtx) {
+  const base = new ImageData(new Uint8ClampedArray(srcData.data), W, H);
+  adjustColors(base.data);
+  const blurred = new ImageData(new Uint8ClampedArray(base.data), W, H);
+  if (settings.blur > 0) multiBoxBlur(blurred.data, W, H, Math.round(settings.blur/2));
+  const result = new Uint8ClampedArray(base.data);
+  const startY = H * settings.focus / 100;
+  const transH = H * settings.trans / 100;
+  for (let y = 0; y < H; y++) {
+    let a = 0;
+    if (y > startY) { a = Math.min(1,(y-startY)/transH); a = a*a*(3-2*a); }
+    if (a <= 0) continue;
+    for (let x = 0; x < W; x++) {
+      const i = (y*W+x)*4;
+      result[i]  = lerp(base.data[i],  blurred.data[i],  a);
+      result[i+1]= lerp(base.data[i+1],blurred.data[i+1],a);
+      result[i+2]= lerp(base.data[i+2],blurred.data[i+2],a);
+    }
+  }
+  if (settings.grain > 0) addGrain(result, settings.grain * 0.5);
+  outCtx.putImageData(new ImageData(result, W, H), 0, 0);
+  if (settings.vig > 0) applyVignette(outCtx, W, H, settings.vig);
+}
+
+// IMAGE PROCESSING
+function adjustColors(d) {
+  const {warm, contrast, sat, hl, sh} = settings;
+  const f = (259*(contrast+255))/(255*(259-contrast));
+  for (let i = 0; i < d.length; i += 4) {
+    let r=d[i], g=d[i+1], b=d[i+2];
+    r=f*(r-128)+128; g=f*(g-128)+128; b=f*(b-128)+128;
+    r+=warm; b-=warm*0.6;
+    if (sat !== 0) {
+      const lum = 0.299*r+0.587*g+0.114*b, sf=1+sat/100;
+      r=lum+(r-lum)*sf; g=lum+(g-lum)*sf; b=lum+(b-lum)*sf;
+    }
+    const lum2 = 0.299*r+0.587*g+0.114*b;
+    if (hl<0 && lum2>160) { const hf=1+(hl/100)*((lum2-160)/95); r*=hf;g*=hf;b*=hf; }
+    if (sh>0 && lum2<80)  { const sf2=1+(sh/100)*((80-lum2)/80); r*=sf2;g*=sf2;b*=sf2; }
+    d[i]=clamp(r); d[i+1]=clamp(g); d[i+2]=clamp(b);
+  }
+}
+
+function addGrain(d, amount) {
+  for (let i=0;i<d.length;i+=4) {
+    const n=(Math.random()-0.5)*amount*2;
+    d[i]=clamp(d[i]+n); d[i+1]=clamp(d[i+1]+n); d[i+2]=clamp(d[i+2]+n);
+  }
+}
+
+function applyVignette(ctx, W, H, strength) {
+  const g = ctx.createRadialGradient(W/2,H/2,H*0.25,W/2,H/2,Math.max(W,H)*0.78);
+  g.addColorStop(0,'rgba(0,0,0,0)');
+  g.addColorStop(1,`rgba(0,0,0,${strength*0.008})`);
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+}
+
+function multiBoxBlur(d,w,h,r) {
+  if(r<=0) return;
+  const passes=Math.min(3,Math.ceil(r/6)), rr=Math.max(1,Math.round(r/passes));
+  for(let p=0;p<passes;p++){boxH(d,w,h,rr);boxV(d,w,h,rr);}
+}
+
+function boxH(d,w,h,r){
+  const buf=new Uint8ClampedArray(d.length);
+  for(let y=0;y<h;y++){
+    let rs=0,gs=0,bs=0;
+    for(let x=-r;x<=r;x++){const i=(y*w+ci(x,0,w-1))*4;rs+=d[i];gs+=d[i+1];bs+=d[i+2];}
+    const diam=r*2+1;
+    for(let x=0;x<w;x++){
+      const i=(y*w+x)*4;
+      buf[i]=rs/diam;buf[i+1]=gs/diam;buf[i+2]=bs/diam;buf[i+3]=d[i+3];
+      const io=(y*w+ci(x-r,0,w-1))*4,ii=(y*w+ci(x+r+1,0,w-1))*4;
+      rs+=d[ii]-d[io];gs+=d[ii+1]-d[io+1];bs+=d[ii+2]-d[io+2];
+    }
+  }
+  d.set(buf);
+}
+
+function boxV(d,w,h,r){
+  const buf=new Uint8ClampedArray(d.length);
+  for(let x=0;x<w;x++){
+    let rs=0,gs=0,bs=0;
+    for(let y=-r;y<=r;y++){const i=(ci(y,0,h-1)*w+x)*4;rs+=d[i];gs+=d[i+1];bs+=d[i+2];}
+    const diam=r*2+1;
+    for(let y=0;y<h;y++){
+      const i=(y*w+x)*4;
+      buf[i]=rs/diam;buf[i+1]=gs/diam;buf[i+2]=bs/diam;buf[i+3]=d[i+3];
+      const io=(ci(y-r,0,h-1)*w+x)*4,ii=(ci(y+r+1,0,h-1)*w+x)*4;
+      rs+=d[ii]-d[io];gs+=d[ii+1]-d[io+1];bs+=d[ii+2]-d[io+2];
+    }
+  }
+  d.set(buf);
+}
+
+function ci(v,mn,mx){return v<mn?mn:v>mx?mx:v;}
+function clamp(v){return v<0?0:v>255?255:Math.round(v);}
+function lerp(a,b,t){return Math.round(a+(b-a)*t);}
+
+function showProgress(pct){document.getElementById('pFill').style.width=pct+'%';}
+function hideProgress(){document.getElementById('pFill').style.width='0%';}
+
+function setStatus(msg,active=false){
+  const el=document.getElementById('statusTxt');
+  el.textContent=msg;
+  el.className='status-text'+(active?' active':'');
+}
+
+let toastTimer;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),3000);
+}
+</script>
+</body>
+</html>
